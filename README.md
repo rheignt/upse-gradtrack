@@ -1,13 +1,3 @@
-## v2.7 — Manual-first Course Planner
-
-- Move individual courses freely, even while the draft has scheduling conflicts. No other course moves.
-- Use **Save & review** to persist the draft and see recommendations, including prerequisites, offerings, loads, Econ subject limits and unassigned courses. Review does not rearrange the plan.
-- Use **Discard changes** to restore the last saved plan. Actual grades saved via Mark passed are separate from draft placements.
-- The default timeline ends in the expected fourth-year second semester (or the current term if later). Add academic years explicitly in Enrollment settings. Unassigned courses remain in the Unscheduled column.
-- Earlier automatic plans are imported once within this horizon. Placements outside it become Unscheduled. Save to keep the new manual placement map.
-- Graduation risk simulations test a later attempt without changing the plan; no automatic extension of the horizon.
-- Future offerings and approvals remain estimates.
-
 # UPSE Curriculum Tracker
 
 An unofficial client-side grade simulator and course planner for UP Diliman BS Economics and BS Business Economics students. No personal grades are included in this distribution.
@@ -42,14 +32,3 @@ The original MIT notice is retained in the repository's LICENSE and the original
 
 Both pages use the same logo and shared header stylesheet, with program selection and Tools available on either page. Selecting a planner tool from Grade Simulator opens that tool directly on Course Planner. Grades remain in local browser storage. See [Privacy Policy](PRIVACY.md) for details, including shared-device and exported-backup limitations.
 
-## v2.4: independent planned loads
-
-Each upcoming term now has a **Max** capacity and a separate **Planned** academic load. Auto schedules as early as possible; a numeric planned load acts as a target and scheduling ceiling, without changing the maximum. To redistribute courses later, lower the planned load in earlier terms and raise it in later terms. For example, to redistribute 33 remaining units across two terms, set 12 and 21 while keeping both maximums at 21. Individual course choices, prerequisite requirements, offerings, the non-exempt Economics course limit, and fixed course assignments still apply. The board labels actual assigned units and flags unmet targets rather than inventing courses. Empty regular semesters within the planning window remain editable. Planned loads persist per program in the existing planner storage record; the Grade Simulator's unit-capacity forecast continues to be separate. The updated user-provided logo is shared across pages and favicon.
-
-## v2.5: visual identity
-
-The supplied burgundy-to-green rising-wave logo is used for the shared header and favicon. Transparent margins are trimmed for display. Shared primary color tokens in `header.css` are `#84193d` (red) and `#12553c` (green). All grade and planner logic, storage keys, and privacy behavior remain unchanged.
-
-### v2.6 — Exact manual course moves
-
-Select **Move to (exact semester)** to assign and fix a course in a particular semester. The planner prioritizes fixed courses and redistributes unfixed courses. If the move cannot satisfy the current model or would displace another previously scheduled fixed course, the move is rejected with an explanation and the old placement is retained. Use **Unfix this course** or **Automatic placement** to remove the manual assignment. Changes retain the existing storage format.
