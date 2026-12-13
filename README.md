@@ -1,67 +1,29 @@
-# UPD GradeSim
+# UPSE GradeSim
 
-An independent grade simulator, curriculum tracker, and graduation planner for students of the University of the Philippines Diliman School of Economics.
+An unofficial client-side grade simulator and course planner for UP Diliman BS Economics and BS Business Economics students. No personal grades are included in this distribution.
 
-UPD GradeSim helps students track academic progress, estimate their General Weighted Average (GWA), explore hypothetical grades, and plan their remaining semesters in one browser-based tool.
+## Deploy
 
-## Supported degree programs
+Upload `index.html`, `planner.html`, `planner-data.js`, `planner.js`, and `LICENSE` to the same folder as your existing GitHub Pages entry point. Keep their filenames. Replace the old `index.html`, then commit to the publishing branch. No installation, build step, or backend is required.
 
-| Degree program | Academic units | Standard duration |
-| --- | ---: | --- |
-| BS Business Economics | 133 | 4 years |
-| BS Economics | 133 | 4 years |
+For local testing, serve the folder over HTTP (for example, `python3 -m http.server 8000` from this folder), then open `http://localhost:8000`. Browser storage is origin-specific. On the existing GitHub Pages origin, the original GradeSim program storage keys and backup format are unchanged. Export your grades before upgrading. Planner preferences use separate localStorage keys and are not included in the original grade backup.
 
-Both curricula follow the UP Diliman University Council approval dated November 4, 2024, and official release dated February 25, 2025 (Appendices H and I, respectively). PE, NSTP, and non-credit Math 20 requirements are tracked separately from the 133 academic units.
+## Course Planner
 
-## Features
+1. Enter historical grades and elective selections on Grade Simulator. Use comma-separated attempts for repeated courses. Choose the same program on Course Planner.
+2. Specify admission year, next enrollment term, official standing, and semester-specific maximums. Midyear accepts 0, 3 or 6 units.
+3. Expand **Customize outstanding courses** to select specific electives, offering assumptions, earliest enrollment, and formally approved prerequisite clearances. Unselected elective slots remain provisional; choose actual courses to improve the forecast and EWA.
+4. Review the generated plan, unresolved requirements, and critical prerequisites. Try a failure or deferral under Graduation risk simulator. Extra Econ subjects can be simulated only by selecting the explicit adviser-approval assumption; approval is not granted by the app.
+5. Enter latest term registration data and the first Econ 101/102 enrollment and junior-year AY to evaluate standing. Use the term-grade simulator to explore possible probation recovery. These inputs do not change actual grade records.
 
-- **Curriculum tracker:** View required courses and electives by year and semester.
-- **GWA simulator:** Estimate your GWA using actual or hypothetical grades.
-- **Repeated course tracking:** Record multiple attempts without counting passed curriculum units twice.
-- **Target GWA:** Estimate the average needed across your remaining academic units.
-- **Graduation forecast:** Estimate your final enrollment term and view a projected semester-by-semester plan.
-- **Flexible enrollment planning:** Adjust your starting term, regular semester load, and midyear plan, including a PI 100-only option.
-- **Elective selection:** Track program-specific electives and alternative course requirements.
-- **Local storage and backups:** Maintain separate records for each program and export or import JSON backups.
+## Source and policy scope
 
-## How to use
+- BS Economics and BS Business Economics curricula approved November 4, 2024 and officially released February 25, 2025 (133 academic units each). The grade simulator's existing curriculum data is retained. Confirm the applicable curriculum for later cohorts and approved minor programs.
+- UPSE academic programs and published prerequisites: https://econ.upd.edu.ph/academic-programs/
+- UPSE UG Advisory 2025-02 (August 5, 2025): cumulative WAG/EWA, 60% regular grades, probation, Junior Rule and repeated attempts. https://econ.upd.edu.ph/wp-content/uploads/2025/08/UPSE-UG-Advisory-No.-2025-02-Updated-UPSE-Rules-on-Scholastic-Delinquency_5Aug2025_v1.pdf
+- UPSE UG Advisory 2026-03 (August 4, 2026): normal loads, overload criteria, Econ subject limit, prerequisite enforcement, and Four-Sem Rule cohort distinction. https://econ.upd.edu.ph/wp-content/uploads/2026/08/UPSE-UG-Advisory-No.-2026-03-Registration-Reminders-for-Sem-1-AY-2026-2027.pdf
+- Supplied historical ECON, VSB and ENGG catalogs: supporting course/prerequisite context; historical BA and IE prerequisite mappings must be checked against current CRS.
 
-1. Open the published website, or open `index.html` directly in a modern browser.
-2. Select BS Business Economics or BS Economics.
-3. Enter your grades and select your electives. Leave courses you have not taken blank.
-4. For repeated attempts, enter grades separated by commas (e.g., `5, 2.25`).
-5. Set your target GWA and future enrollment preferences to explore possible graduation scenarios.
-6. Export a backup to keep a copy of your records, especially before switching browsers or devices. Export each program separately if you use both.
+The scheduler is a heuristic, not a globally optimal solver. It does not connect to CRS or guarantee future course availability, seats, timetable compatibility, formal crediting, co-requisite satisfaction outside the mapped data, or permission to overload. Unknown prerequisites are labeled for verification. Regular term offerings are assumptions and can be edited. Program-specific elective restrictions and missing external prerequisites need adviser review. Passing a requirement is assumed except in a simulated failure. Graduation means estimated completion of requirements, not a confirmed commencement date. Official UPSE decisions take precedence over the results.
 
-## Deployment
-
-The standalone website uses HTML, CSS, and JavaScript. No server, database, package installation, or build step is required.
-
-To publish through GitHub Pages:
-
-1. Upload `index.html` to the root of your repository.
-2. Go to **Settings → Pages**.
-3. Select **Deploy from a branch**, then choose `main` and `/ (root)`.
-4. Save and open the published URL shown in the Pages settings once deployment succeeds.
-
-## Data privacy
-
-Grade entries and preferences are stored in your browser using local storage when available. The standalone application does not require a login or send grade records to an application server. GitHub Pages hosts the application files, not your entered grades.
-
-Clearing browser data or changing browsers, devices, or website addresses may make previous records unavailable. Keep JSON backups and do not commit personal grade records to a public repository.
-
-## Limitations and disclaimer
-
-UPD GradeSim is an unofficial student planning tool and is not affiliated with or endorsed by the University of the Philippines or its School of Economics.
-
-GWA results are estimates, not official academic records. EWA, official Latin honors eligibility, CRS integration, and comprehensive prerequisite and course-availability checks are not implemented. Some elective, substitution, and validation requirements require manual verification.
-
-Graduation forecasts assume successful completion of planned courses and sufficient enrollment capacity. They estimate the last enrollment term, not an official commencement date. Actual graduation depends on prerequisites, course offerings, academic policies, and completion of all graduation requirements.
-
-Always verify your academic standing and graduation eligibility with the School of Economics and the appropriate university offices.
-
-## Acknowledgments and license
-
-Adapted from [Elbi GradeSim](https://github.com/uplbtools/gradesim), developed by UPLB Tools, with modifications for the UP Diliman School of Economics curricula.
-
-Original copyright © 2026 Simonee Ezekiel Mariquit. The original project is distributed under the MIT License. The original copyright and full permission notice are retained in the standalone HTML. Please preserve these notices when redistributing or modifying the software.
+The original MIT notice is retained in the repository's LICENSE and the original grade page source, not the visible website footer.
